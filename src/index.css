@@ -51,7 +51,6 @@
 /* The original max-width queries include their endpoint. Register widest first
    so narrower utilities win where multiple queries match. */
 @custom-variant at-most-1080 (@media (max-width: 1080px));
-@custom-variant at-most-1024 (@media (max-width: 1024px));
 @custom-variant at-most-1000 (@media (max-width: 1000px));
 @custom-variant at-most-920 (@media (max-width: 920px));
 @custom-variant at-most-900 (@media (max-width: 900px));

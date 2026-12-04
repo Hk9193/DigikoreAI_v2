@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Direction } from "./SiteChrome";
-import { PRODUCTION } from "./siteLinks";
+import { OFFICIAL_PRODUCTION, PRODUCTION } from "./siteLinks";
 import adventure from "./assets/production/adventure.webp";
 import threshold from "./assets/production/threshold.webp";
 import board from "./assets/production/threshold-storyboard.webp";
@@ -15,14 +15,15 @@ const studyImage = "absolute inset-0 size-full object-cover object-[50%_64%]";
 const studyTag = "absolute top-[16px] z-1 bg-[#151310e8] px-[9px] py-[6px] font-caption text-[10px] leading-[1.4] font-medium tracking-[.08em] text-white uppercase at-most-600:top-[8px] at-most-600:px-[7px] at-most-600:py-[4px] at-most-600:text-[9px]";
 const formatAction = "w-fit cursor-pointer items-center border-b border-(color:--orange) pb-[5px] text-[14px] font-[650] [&_svg]:w-[14px]";
 const dialogControl = "grid min-h-[44px] min-w-[44px] place-items-center border-none [background:transparent] text-white [&_svg]:size-[20px] [&_svg]:fill-current [&_svg]:stroke-current [&_svg]:[stroke-width:1.5]";
+const productionMedia = new URL("assets/", OFFICIAL_PRODUCTION).href;
 const formats = [
   {
     id: "founder",
     title: "Founder films",
     category: "Biographical film",
     videos: [
-      { title: "Orbital Glory", id: "9zsCr82LVVg" },
-      { title: "BookMyTrip", id: "EH49IjLwOJs" },
+      { title: "Orbital Glory", id: "9zsCr82LVVg", previewSrc: "Orbit%20Movie%20Shoots/Orbit%20Flim_English.mp4", previewPoster: "images/yt_orbital_glory_16x9.jpg" },
+      { title: "BookMyTrip", id: "EH49IjLwOJs", previewSrc: "Orbit%20Movie%20Shoots/Book_My_Trip.mp4", previewPoster: "images/yt_book_my_trip.jpg" },
     ],
     copy: "A turning point, a first prototype, the decision that changed a company. We build founder stories around the moments that shaped a life.",
   },
@@ -32,10 +33,10 @@ const formats = [
     title: "Microdramas",
     category: "Vertical series",
     videos: [
-      { title: "Project A Episode 1", id: "0jfTe0--g_w" },
-      { title: "Project A Episode 2", id: "nvAV3QX90Os" },
-      { title: "Project A Episode 3", id: "04AvNLyQMP8" },
-      { title: "Horror Microdrama Ep01", id: "24oSFoStEQU" },
+      { title: "Project A Episode 1", id: "0jfTe0--g_w", previewSrc: "images/microdrama_projecta_ep01.mp4", previewPoster: "images/microdrama_projecta_ep01.jpg" },
+      { title: "Project A Episode 2", id: "nvAV3QX90Os", previewSrc: "images/microdrama_projecta_ep02.mp4", previewPoster: "images/microdrama_projecta_ep02.jpg" },
+      { title: "Project A Episode 3", id: "04AvNLyQMP8", previewSrc: "images/microdrama_projecta_ep03.mp4", previewPoster: "images/microdrama_projecta_ep03.jpg" },
+      { title: "Horror Microdrama Ep01", id: "24oSFoStEQU", previewSrc: "images/microdrama_horror.mp4", previewPoster: "images/microdrama_horror.jpg" },
     ],
     copy: "Character-led episodes built for a vertical screen. Each cut carries the tension forward, from the opening beat to the cliffhanger.",
   },
@@ -44,7 +45,7 @@ const formats = [
     title: "CG adventures",
     category: "Animated feature",
     videos: [
-      { title: "CG Adventures", id: "30TNzJ6TKh0" },
+      { title: "CG Adventures", id: "30TNzJ6TKh0", previewSrc: "images/yt_kingdom_games.mp4", previewPoster: "images/yt_kingdom_games.jpg" },
     ],
     copy: "We design the characters, environments and action together so even the widest shot belongs to the story.",
   },
@@ -53,13 +54,13 @@ const formats = [
     title: "AI advertising",
     category: "Brand & commercial",
     videos: [
-      { title: "Shoe Advertisement", id: "A9MP96mh6ew" },
-      { title: "Perfume Advertisement", id: "j5WGkg7lyaU" },
-      { title: "Car", id: "1W7MZ3NZYv4" },
-      { title: "Luxury Lipstick Commercial", id: "1WOoYc6RVwE" },
-      { title: "Wrap Food", id: "bTgLbrLVquk" },
-      { title: "DigiBank", id: "1Rs0v8Ub4FQ" },
-      { title: "Crunchova", id: "tfxc8rjP-1k" },
+      { title: "Shoe Advertisement", id: "A9MP96mh6ew", previewSrc: "images/Shoe_Advertise_v1.mp4", previewPoster: "images/commercial_shoe_frame.jpg" },
+      { title: "Perfume Advertisement", id: "j5WGkg7lyaU", previewSrc: "images/Perfume_Advertise_v1.mp4", previewPoster: "images/commercial_perfume_frame.jpg" },
+      { title: "Car", id: "1W7MZ3NZYv4", previewSrc: "images/Car_Advertise_v1.mp4", previewPoster: "images/commercial_car_frame.jpg" },
+      { title: "Luxury Lipstick Commercial", id: "1WOoYc6RVwE", previewSrc: "images/Luxury%20Lipstick%20Commercial_v1.mp4", previewPoster: "images/commercial_lipstick_frame.jpg" },
+      { title: "Wrap Food", id: "bTgLbrLVquk", previewSrc: "images/ad_wrap.mp4", previewPoster: "images/ad_wrap.jpg" },
+      { title: "DigiBank", id: "1Rs0v8Ub4FQ", previewSrc: "images/ad_digisbank.mp4", previewPoster: "images/ad_digisbank.jpg" },
+      { title: "Crunchova", id: "tfxc8rjP-1k", previewSrc: "images/ad_crunchova.mp4", previewPoster: "images/ad_crunchova.jpg" },
     ],
     copy: "From a carefully lit product close-up to a full brand film, we develop a visual treatment around the idea at the heart of the campaign.",
   },
@@ -208,20 +209,23 @@ function loadYoutubeApi() {
 
 const embedBase = "https://www.youtube-nocookie.com/embed/";
 
-function VideoPreview({ video, onOpen, loading = "lazy", vertical = false, slate = false }) {
-  const [loaded, setLoaded] = useState(false);
+function VideoPreview({ video, cover = false }) {
   return (
-    <div className={`w-full overflow-clip rounded-none border-none bg-black after:pointer-events-none after:absolute after:inset-0 after:z-1 after:bg-black after:[transition:opacity_.35s_ease] ${slate ? "absolute inset-0 h-full" : vertical ? "relative aspect-[9/16] h-auto" : "relative aspect-video h-auto"} ${loaded ? "after:opacity-0" : "after:opacity-100"}`}>
-      <iframe className="pointer-events-none absolute inset-0 size-full border-none [transform:scale(1.22)]" src={embedBase + video.id + "?autoplay=1&mute=1&loop=1&playlist=" + video.id
-        + "&playsinline=1&controls=0&modestbranding=1&rel=0&iv_load_policy=3&fs=0&disablekb=1"}
-        title={video.title + " silent preview"} aria-hidden="true" tabIndex={-1} loading={loading}
-        onLoad={() => setLoaded(true)}
-        allow="autoplay; encrypted-media" referrerPolicy="strict-origin-when-cross-origin" />
-      <button type="button" className="absolute inset-0 z-2 cursor-pointer border-none [background:transparent] focus-visible:outline-offset-[-3px]" aria-haspopup="dialog"
-        aria-label={"Watch " + video.title} onClick={() => onOpen(video)}>
-        <span className="hidden" aria-hidden="true">⛶</span>
-      </button>
-    </div>
+    <video
+      className={`pointer-events-none absolute inset-0 size-full ${cover ? "object-cover" : "object-contain"}`}
+      src={productionMedia + video.previewSrc}
+      poster={productionMedia + video.previewPoster}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      onCanPlay={({ currentTarget: preview }) => {
+        if (preview.paused) void preview.play().catch(() => {});
+      }}
+      disablePictureInPicture
+      aria-hidden="true"
+    />
   );
 }
 
@@ -318,8 +322,10 @@ function VideoGallery({ format, onOpen }) {
       <div className="mt-[36px] grid grid-cols-[repeat(auto-fit,minmax(min(100%,350px),1fr))] gap-[clamp(28px,4vw,64px)]">
         {format.videos.map(video => (
           <article className="min-w-0 rounded-none border-none" key={video.id}>
-            <VideoPreview video={video} onOpen={onOpen} vertical={format.id === "microdramas"} />
-            <h2 className="mt-[12px] text-[clamp(18px,2vw,28px)]"><button className="inline-flex max-w-full items-center gap-[12px] text-left" type="button" onClick={() => onOpen(video)}>{video.title} <Direction diagonal /></button></h2>
+            <div className={`relative w-full cursor-pointer overflow-clip bg-black ${format.id === "microdramas" ? "aspect-[9/16]" : "aspect-video"}`} onClick={() => onOpen(video)}>
+              <VideoPreview video={video} />
+            </div>
+            <h2 className="mt-[12px] text-[clamp(18px,2vw,28px)]"><button className="inline-flex max-w-full items-center gap-[12px] text-left" type="button" aria-haspopup="dialog" onClick={() => onOpen(video)}>{video.title} <Direction diagonal /></button></h2>
           </article>
         ))}
       </div>
@@ -377,8 +383,6 @@ function ProductionProcess() {
 export default function ProductionPage({ category }) {
   const format = formats.find(item => item.id === category);
   const [selected, setSelected] = useState(null);
-  const microdramas = formats.find(item => item.id === "microdramas");
-  const [episode, setEpisode] = useState(() => microdramas.videos.findIndex(video => video.id === microdramas.previewId));
   return <>
     {selected && <FilmDialog video={selected} onClose={() => setSelected(null)} />}
     {format ? <VideoGallery format={format} onOpen={setSelected} /> : (
@@ -433,20 +437,18 @@ export default function ProductionPage({ category }) {
         </div>
         <div className="grid grid-cols-12 gap-x-[clamp(20px,3vw,48px)] gap-y-[clamp(45px,5vw,78px)] at-most-820:grid-cols-2 at-most-600:grid-cols-1">
           {formats.map((format) => {
-            const carousel = format === microdramas;
-            const video = format.videos[carousel ? episode : 0];
+            const video = format.videos.find(item => item.id === format.previewId) ?? format.videos[0];
             return (
             <article id={format.id} key={format.id} className={`${anchorOffset} ${sectionRule} col-[span_5] min-w-0 rounded-none pt-[15px] [border-bottom:none] [border-inline:none] first:col-[span_7] last:col-[span_7] at-most-820:col-auto at-most-820:first:col-auto at-most-820:last:col-auto at-most-600:col-[1] at-most-600:first:col-[1] at-most-600:last:col-[1]`} onClick={e => { if (!e.target.closest("a,button")) setSelected(video); }}>
-              <div className="relative m-0 h-[clamp(210px,23.5vw,370px)] overflow-hidden rounded-none border-none bg-[#241f1c] at-most-820:h-[clamp(180px,28vw,245px)] at-most-600:aspect-[1.62] at-most-600:h-auto">
-                <VideoPreview video={video} onOpen={setSelected} loading="eager" slate />
-                {carousel && <div className="absolute bottom-[8px] left-[8px] z-3 grid max-w-[calc(100%-16px)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-[4px] rounded-[8px] bg-[#101010df] text-[12px] text-white [&_button]:min-h-[44px] [&_button]:min-w-[44px] [&_button]:text-[22px]">
-                  <button type="button" aria-label="Previous microdrama" onClick={() => setEpisode(i => (i + format.videos.length - 1) % format.videos.length)}>‹</button>
-                  <span className="wrap-anywhere" aria-live="polite">{video.title}</span>
-                  <button type="button" aria-label="Next microdrama" onClick={() => setEpisode(i => (i + 1) % format.videos.length)}>›</button>
-                </div>}
+              <div className="relative m-0 h-[clamp(210px,23.5vw,370px)] overflow-hidden rounded-none border-none bg-black at-most-820:h-[clamp(180px,28vw,245px)] at-most-600:aspect-[1.62] at-most-600:h-auto">
+                <VideoPreview video={video} cover={format.id !== "microdramas"} />
               </div>
               <p className="mt-[23px] font-caption text-[10px] leading-[1.5] font-medium tracking-[.12em] text-(--orange) uppercase at-most-600:mt-[17px]">{format.category}</p>
-              <h3 className="mt-[6px] mb-[12px] text-[clamp(32px,3.5vw,56px)] leading-[1.1] font-[460] tracking-[-.055em]">{format.title}</h3>
+              <h3 className="mt-[6px] mb-[12px] text-[clamp(32px,3.5vw,56px)] leading-[1.1] font-[460] tracking-[-.055em]">
+                <button className="block cursor-pointer text-left" type="button" aria-haspopup="dialog" onClick={() => setSelected(video)}>
+                  {format.title}
+                </button>
+              </h3>
               <p className="m-0 max-w-[59ch] text-(length:--body-size) leading-[1.7] text-[#bcb9b0]">{format.copy}</p>
               <a className={`${formatAction} mt-[18px] flex gap-[14px]`} href={PRODUCTION + "/videos/" + format.id}
                 aria-label={`Explore other videos in ${format.title}`}>

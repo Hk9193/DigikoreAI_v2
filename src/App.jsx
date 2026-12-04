@@ -1,9 +1,10 @@
-import { activateVideo } from "./playback";
+import { activateVideo, useAutoplayVideo } from "./playback";
 import { DialogButton } from "./SiteDialogs";
 import { useEffect, useRef, useState } from "react";
 import heroFace from "./assets/ai-face-hero.png";
 import { SiteHeader, SiteFooter, ConsultationCta } from "./SiteChrome";
 import dubbingHero from "./assets/dubbing/hero.webp";
+import demoVideo from "./assets/dubbing/showcase-collage.mp4";
 import brandStoryPoster from "./assets/dubbing/brand-story.webp";
 import horrorPoster from "./assets/dubbing/films/horror.webp";
 import loneStarPoster from "./assets/dubbing/films/lone-star.webp";
@@ -28,11 +29,10 @@ const serviceNumber = "m-0 inline-flex size-[44px] items-center justify-center s
 const serviceName = "mb-[10px] text-[24px] leading-[1.25] font-normal tracking-[-.02em] at-most-600:text-[20px]";
 const serviceCopy = "m-0 max-w-[430px] text-(length:--body-size) leading-[1.7] text-[#b0aeaa]";
 const pulseRule = "h-px w-[70px] bg-[#282828]";
-const stageMedia = "size-full object-cover";
+const stageMedia = "absolute inset-0 block size-full object-cover";
 const filmLabel = "absolute whitespace-nowrap";
 const orbit = "absolute rounded-[50%] border at-most-600:hidden";
 const lipSyncLabel = "absolute flex items-center font-dm text-[7px] leading-none font-normal tracking-[.18em] whitespace-nowrap at-most-600:hidden";
-const demoVideo = "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/digikore-showcase.mp4";
 const showcaseVideos = [
   {
     title: "Horror",
@@ -111,6 +111,18 @@ const showcaseVideos = [
       { label: "Kannada", start: 75.4, end: 94.53 },
     ],
   },
+  {
+    title: "Comedy",
+    src: "https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/Friends.mp4",
+    poster: null,
+    language: "English • Turkish • Italian • Persian",
+    segments: [
+      { label: "English", start: 0.0, end: 11.0 },
+      { label: "Turkish", start: 11.0, end: 22.1 },
+      { label: "Italian", start: 22.1, end: 33.1 },
+      { label: "Persian", start: 33.1, end: 44.17 },
+    ],
+  },
 ];
 function ArrowIcon() {
   return (
@@ -133,13 +145,42 @@ function PlayIcon() {
     </svg>
   );
 }
-function VideoTile({ index, title, language, segments, src = demoVideo, poster = heroFace }) {
+
+function stopAtSegmentEnd(video, segment) {
+  if (!segment || video.currentTime < segment.end - 0.05) return false;
+  video.pause();
+  if (video.currentTime !== segment.end) video.currentTime = segment.end;
+  return true;
+}
+
+function VideoTile({ index, title, language, segments, src = demoVideo, poster }) {
   const videoRef = useRef(null);
+  const activeSegmentRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [activeSegment, setActiveSegment] = useState(null);
+
+  useEffect(() => {
+    if (!playing || !activeSegment) return;
+    const video = videoRef.current;
+    let frame;
+    // The browser can go longer than 50 ms between timeupdate events.
+    const checkSegment = () => {
+      const segment = activeSegmentRef.current;
+      if (video.paused || !segment || stopAtSegmentEnd(video, segment)) return;
+      frame = requestAnimationFrame(checkSegment);
+    };
+    frame = requestAnimationFrame(checkSegment);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, activeSegment]);
+
   const playVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const hadActiveSegment = activeSegmentRef.current !== null;
+    activeSegmentRef.current = null;
     setActiveSegment(null);
-    void videoRef.current?.play().catch(() => setPlaying(false));
+    if (hadActiveSegment) video.currentTime = 0;
+    void video.play().catch(() => setPlaying(false));
   };
   const playSegment = (segment) => {
     const video = videoRef.current;
@@ -147,32 +188,26 @@ function VideoTile({ index, title, language, segments, src = demoVideo, poster =
     document.querySelectorAll("video").forEach((otherVideo) => {
       if (otherVideo !== video) otherVideo.pause();
     });
+    activeSegmentRef.current = segment;
     setActiveSegment(segment);
     video.currentTime = segment.start;
     void video.play().catch(() => setPlaying(false));
   };
-  const handleTimeUpdate = (event) => {
-    if (!activeSegment) return;
-    const video = event.currentTarget;
-    if (video.currentTime >= activeSegment.end - 0.05) {
-      video.pause();
-      if (video.currentTime !== activeSegment.end) video.currentTime = activeSegment.end;
-    }
-  };
   const featured = index >= 4;
+  const lead = index === 4;
   const wide = index === 0 || index === 3;
   return (
-    <article className={`min-w-0 ${featured ? "col-auto" : wide ? "col-[span_8] at-most-900:col-auto" : "col-[span_4] at-most-900:col-auto"} ${index === 4 ? "min-[1025px]:flex min-[1025px]:flex-col" : ""}`}>
-      <div className={`relative overflow-hidden border bg-black ${featured ? "aspect-video rounded-none border-[rgba(255,255,255,.14)]" : wide ? "aspect-video border-white/15" : "aspect-[16/10] border-white/15 at-most-900:aspect-video"} ${index === 4 ? "min-[1025px]:aspect-auto min-[1025px]:flex-1" : ""}`}>
+    <article className={`min-w-0 ${featured ? "col-auto" : wide ? "col-[span_8] at-most-900:col-auto" : "col-[span_4] at-most-900:col-auto"} ${lead ? "min-[1025px]:flex min-[1025px]:flex-col" : ""}`}>
+      <div className={`relative isolate overflow-hidden border bg-black ${featured ? "aspect-video rounded-none border-[rgba(255,255,255,.14)]" : wide ? "aspect-video border-white/15" : "aspect-[16/10] border-white/15 at-most-900:aspect-video"} ${lead ? "min-[1025px]:aspect-auto min-[1025px]:flex-1" : ""}`}>
         <video
-          className={`size-full [article:nth-child(2n):not(:nth-child(3n))_&]:object-[68%_center] [article:nth-child(3n)_&]:object-[82%_center] ${featured ? "block object-contain" : "object-cover at-most-900:object-contain"}`}
+          className={`absolute inset-0 block size-full ${featured ? "object-contain" : "object-cover [article:nth-child(2n):not(:nth-child(3n))_&]:object-[68%_center] [article:nth-child(3n)_&]:object-[82%_center] at-most-900:object-contain"}`}
           ref={videoRef}
           playsInline
           controls={playing}
           controlsList="nodownload noplaybackrate"
           disablePictureInPicture
           onContextMenu={event => event.preventDefault()}
-          onTimeUpdate={handleTimeUpdate}
+          onTimeUpdate={event => stopAtSegmentEnd(event.currentTarget, activeSegmentRef.current)}
           onPlay={event => {
             if (!event.currentTarget.paused) {
               activateVideo(event.currentTarget);
@@ -247,7 +282,7 @@ function DubbingStage({ stage }) {
 
   return <article className="min-w-0 rounded-none border border-[#34312e] bg-[#111] p-[clamp(12px,1.25vw,22px)] last:border-[#9c593e] last:[box-shadow:0_0_27px_#ff916813] at-most-900:w-[min(100%,520px)] at-most-900:last:w-[min(100%,660px)]">
     <p className="mb-[12px] font-caption text-[11px] leading-[1.5] font-medium tracking-[.08em] text-[#ddd7cf] [article:last-child_&]:text-[#ff9168]">{stage.badge}</p>
-    <div className="relative grid aspect-video items-center overflow-hidden rounded-[8px] bg-[#080808]">
+    <div className="relative isolate aspect-video overflow-hidden rounded-[8px] bg-black">
       {stage.audio && <img className={stageMedia} src={stage.poster} alt="" />}
       <Element ref={media} className={stage.audio ? "pointer-events-none absolute size-px opacity-0" : stageMedia} src={stage.src} muted={muted} controls={playing} preload="metadata"
         {...(stage.audio ? {} : { poster: stage.poster, playsInline: true, disablePictureInPicture: true })}
@@ -272,16 +307,29 @@ function DubbingStage({ stage }) {
 }
 
 function FeatureFilm() {
-  const film = useRef(null);
+  const { videoRef: film, hasFrame } = useAutoplayVideo();
   const [muted, setMuted] = useState(true);
   return (
     <section className="relative isolate mb-[clamp(48px,7vw,100px)] h-svh max-h-[1080px] min-h-[720px] overflow-hidden bg-[#030303] [box-shadow:inset_0_1px_var(--line),inset_0_-1px_var(--line)] at-most-900:min-h-[680px] at-most-600:h-[72svh] at-most-600:min-h-[500px]" aria-label="Featured lip-sync dubbing film">
-      <video className="absolute inset-0 -z-3 size-full object-cover at-most-600:object-center" ref={film} autoPlay loop muted={muted} playsInline preload="metadata" poster={heroFace}
-        controlsList="nodownload noplaybackrate" disablePictureInPicture
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-4 grid grid-cols-2 grid-rows-3 gap-px bg-black *:bg-[#101010]">
+        <div />
+        <div />
+        <div className="col-span-full" />
+        <div className="col-span-full" />
+      </div>
+      <video
+        ref={film}
+        className={`absolute inset-0 -z-3 size-full object-cover transition-opacity duration-[450ms] ease-out motion-reduce:transition-none ${hasFrame ? "opacity-100" : "opacity-0"}`}
+        src={demoVideo}
+        autoPlay
+        loop
+        muted={muted}
+        playsInline
+        preload="auto"
+        controlsList="nodownload noplaybackrate"
+        disablePictureInPicture
         onContextMenu={event => event.preventDefault()}
-        onPlay={event => { if (!event.currentTarget.paused) activateVideo(event.currentTarget); }}>
-        <source src={demoVideo} type="video/mp4" />
-      </video>
+      />
       <div className="pointer-events-none absolute inset-0 -z-2 bg-[linear-gradient(180deg,rgba(2,2,2,.48),transparent_28%,transparent_62%,rgba(2,2,2,.82)),linear-gradient(90deg,rgba(2,2,2,.62),transparent_55%)]" />
       <div className="pointer-events-none absolute inset-0 z-1 font-caption text-[clamp(10px,.7vw,12px)] leading-[1.4] font-medium tracking-[.12em] text-[rgb(255_255_255_/_76%)] [text-shadow:0_1px_4px_#000]">
         <span className={`${filmLabel} top-[8%] left-(--page-edge)`}>MIRROR SCENE</span>
@@ -301,7 +349,9 @@ function FeatureFilm() {
         className="absolute right-(--page-edge) bottom-[72px] z-5 flex cursor-pointer items-center gap-[12px] border border-[rgba(255,255,255,.38)] bg-[rgba(3,3,3,.36)] px-[17px] py-[14px] font-dm text-[10px] leading-none font-medium tracking-[.14em] uppercase [backdrop-filter:blur(10px)] [&_svg]:w-[19px] [&_svg]:text-(--orange) at-most-900:bottom-[64px] at-most-600:right-auto at-most-600:bottom-[32px] at-most-600:left-(--page-edge)"
         type="button"
         onClick={() => {
-          if (film.current.paused) void film.current.play().catch(() => {});
+          const video = film.current;
+          if (muted) activateVideo(video);
+          if (video.paused) void video.play().catch(() => {});
           setMuted(value => !value);
         }}
         aria-label={muted ? "Turn featured film sound on" : "Mute featured film"}
@@ -418,7 +468,7 @@ export default function App() {
           <ProductionPage category={hash.startsWith(PRODUCTION + "/videos/") ? hash.split("/")[3] : undefined} />
         ) : (
           <>
-            <section className={`${pageHero} relative isolate items-center bg-[#020202] before:absolute before:inset-0 before:-z-1 before:bg-[linear-gradient(90deg,#020202_0%_22%,transparent_66%_100%),linear-gradient(0deg,#030303_0%,transparent_27%)] at-most-600:before:bg-[linear-gradient(90deg,#020202_0%_22%,transparent_66%_100%),linear-gradient(0deg,#030303_1%,transparent_35%)]`}>
+            <section className={`${pageHero} relative isolate items-center overflow-clip bg-[#020202] before:absolute before:inset-0 before:-z-1 before:bg-[linear-gradient(90deg,#020202_0%_22%,transparent_66%_100%),linear-gradient(0deg,#030303_0%,transparent_27%)] at-most-600:before:bg-[linear-gradient(90deg,#020202_0%_22%,transparent_66%_100%),linear-gradient(0deg,#030303_1%,transparent_35%)]`}>
               <img className={`absolute -z-2 object-cover opacity-[.74] [filter:saturate(.75)_contrast(1.08)] at-most-900:opacity-[.55] at-most-600:opacity-[.45] ${dubbingHero ? "top-0 right-0 size-full object-[78%_center]" : "top-0 right-[-2%] h-full w-[74%] object-[62%_center] at-most-900:right-[-25%] at-most-900:w-full at-most-600:top-[2%] at-most-600:right-[-75%] at-most-600:h-[76%] at-most-600:w-[150%]"}`} src={dubbingHero || heroFace} alt="" />
               <div className="pointer-events-none absolute inset-0 z-2 opacity-[.12] bg-[url('data:image/svg+xml,%3Csvg%20viewBox=%270%200%20180%20180%27%20xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%27.85%27%20numOctaves=%274%27%20stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23n)%27%20opacity=%27.35%27/%3E%3C/svg%3E')]" />
               <div className={`${orbit} right-[7%] size-[610px] border-[rgba(255,255,255,.07)]`} />
@@ -514,7 +564,7 @@ export default function App() {
               </div>
             </section>
 
-            <section className={`${sectionSpacing} ${anchorOffset} bg-[#050505] [border-block:none]`} id="examples">
+            <section className={`${sectionSpacing} ${anchorOffset} relative isolate overflow-clip bg-black [border-block:none]`} id="examples">
               <div className={`${studioWidth} ${sectionRule} pt-(--section-space)`}>
                 <div className="relative mb-[80px] grid grid-cols-[minmax(0,1fr)_minmax(0,340px)] items-end gap-x-[48px] at-most-900:grid-cols-[1fr] at-most-900:gap-0 at-most-600:mb-[50px]">
                   <p className={`${eyebrow} col-span-full`}>SEE IT IN ACTION</p>
@@ -531,7 +581,7 @@ export default function App() {
                   {showcaseVideos.slice(0, 4).map((video, index) => (
                     <VideoTile key={`${video.title}-${video.language}`} index={index} {...video} />
                   ))}
-                  <div className="col-span-full grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-[26px] at-most-1024:grid-cols-1 at-most-1024:gap-[24px]">
+                  <div className="col-span-full grid grid-cols-1 gap-[24px] min-[1025px]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] min-[1025px]:gap-[26px]">
                     <VideoTile index={4} {...showcaseVideos[4]} />
                     <div className="grid gap-[24px]">
                       {showcaseVideos.slice(5).map((video, index) => (

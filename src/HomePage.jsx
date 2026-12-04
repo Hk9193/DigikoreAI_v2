@@ -1,19 +1,30 @@
 import { Direction } from "./SiteChrome";
+import { useAutoplayVideo } from "./playback";
 import { HOME, DUBBING, PRODUCTION } from "./siteLinks";
 import threshold from "./assets/production/threshold.webp";
 import face from "./assets/ai-face-hero.png";
-import desertHeroPoster from "./assets/studio/desert-hero-poster.webp";
+import desertHero from "./assets/studio/desert-hero.mp4";
 import { anchorOffset, eyebrow, heroIntro, heroTitle, outlinedTitle, pageHero, paperSection, primaryButton, primaryButtonSize, sectionRule, studioLabel, studioWidth } from "./siteClasses";
 
 const poster = "h-[clamp(210px,24vw,380px)] overflow-hidden bg-[#1e2529] at-most-700:aspect-[1.8] at-most-700:h-auto";
 const serviceCopy = "mt-[12px] max-w-[53ch] text-(length:--body-size) leading-[1.65] text-[#514d45]";
 
 export default function HomePage() {
+  const { videoRef, hasFrame } = useAutoplayVideo({ resumeOnRestore: true });
+
   return <div className="bg-[#080a10] text-[#f8f4ec]">
-    <section className={`${pageHero} relative isolate bg-[#080b13] before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(circle_at_80%_20%,rgba(102,126,255,.16),transparent_30%),linear-gradient(90deg,#080b13_2%,#080b13f0_22%,#080b1370_49%,transparent_72%),linear-gradient(0deg,#080a10_1%,transparent_38%)] at-most-700:before:bg-[radial-gradient(circle_at_78%_15%,rgba(102,126,255,.18),transparent_38%),linear-gradient(0deg,#080b13_36%,#080b13f0_44%,#080b13a3_56%,transparent_75%)]`} aria-labelledby="home-title">
-      <video className="absolute inset-y-0 right-0 -z-2 h-full w-[78%] object-cover object-[55%_40%] [filter:saturate(.82)_contrast(1.04)] at-most-700:h-[62%] at-most-700:w-full at-most-700:object-[center_28%]" autoPlay loop muted playsInline preload="auto" poster={desertHeroPoster} aria-hidden="true">
-        <source src="https://f003.backblazeb2.com/file/creation-ai-lipsync/digikore-ai/desert-hero.mp4" type="video/mp4" />
-      </video>
+    <section className={`${pageHero} relative isolate overflow-clip bg-[#080b13] before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(circle_at_80%_20%,rgba(102,126,255,.16),transparent_30%),linear-gradient(90deg,#080b13_2%,#080b13f0_22%,#080b1370_49%,transparent_72%),linear-gradient(0deg,#080a10_1%,transparent_38%)] at-most-700:before:bg-[radial-gradient(circle_at_78%_15%,rgba(102,126,255,.18),transparent_38%),linear-gradient(0deg,#080b13_36%,#080b13f0_44%,#080b13a3_56%,transparent_75%)]`} aria-labelledby="home-title">
+      <video
+        ref={videoRef}
+        className={`absolute inset-y-0 right-0 -z-2 h-full w-[78%] object-cover object-[55%_40%] [filter:saturate(.82)_contrast(1.04)] transition-opacity duration-[450ms] ease-out at-most-700:h-[62%] at-most-700:w-full at-most-700:object-[center_28%] motion-reduce:transition-none ${hasFrame ? "opacity-100" : "opacity-0"}`}
+        src={desertHero}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      />
       <div className={`${studioWidth} flex-col justify-between gap-[44px]`}>
         <div className="max-w-[560px]">
           <p className={eyebrow}><span className="text-(--orange)">DIGIKORE AI</span> / FILM STUDIO</p>
