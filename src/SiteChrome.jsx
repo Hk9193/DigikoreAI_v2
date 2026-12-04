@@ -163,9 +163,9 @@ export function SiteFooter({ page }) {
             <DialogButton className={footerButton}>Book a consultation <Direction /></DialogButton>
           </div>
         </div>
-        <div className="grid grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)_minmax(0,.67fr)_minmax(0,2.15fr)] gap-[24px] py-[45px] [&>div]:flex [&>div]:min-w-0 [&>div]:flex-col [&>div]:items-start [&>div]:gap-[6px] [&>div]:wrap-anywhere at-most-920:grid-cols-2 at-most-920:gap-y-[32px] at-most-740:gap-x-[18px] at-most-740:gap-y-[28px] at-most-440:grid-cols-1">
-          <div>
-            <div className="mt-[-13px] grid w-full max-w-[276px] grid-cols-[minmax(0,1.49fr)_minmax(0,1fr)] items-center gap-[12px]">
+        <div className="grid grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)_minmax(0,.67fr)_minmax(0,2.15fr)] gap-[24px] py-[45px] [&>div]:flex [&>div]:min-w-0 [&>div]:flex-col [&>div]:items-start [&>div]:gap-[6px] [&>div]:wrap-anywhere at-most-920:grid-cols-2 at-most-920:gap-y-[32px] at-most-767:gap-x-[20px] at-most-767:gap-y-[28px]">
+          <div className="at-most-767:col-span-full">
+            <div className="mt-[-13px] grid w-full max-w-[276px] grid-cols-[minmax(0,1.49fr)_minmax(0,1fr)] items-center gap-[12px] at-most-767:gap-[16px]">
               <Wordmark footer />
               <img className="block h-auto w-full max-w-[106px] object-contain" src={tpnGoldStar} alt="TPN Trusted Partner Network – Gold Star" />
             </div>
@@ -186,8 +186,8 @@ export function SiteFooter({ page }) {
             <a className={footerLink} href="https://www.linkedin.com/company/digikore-studios-limited/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             {/* <a href="https://digikoreai.com/blog/index.html">Blog</a> */}
           </div>
-          <div>
-            <div className="grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.18fr)] items-start gap-[16px] at-most-740:grid-cols-1 at-most-740:gap-[12px]">
+          <div className="at-most-767:col-span-full">
+            <div className="grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.18fr)] items-start gap-[16px] at-most-767:grid-cols-1 at-most-767:gap-[12px]">
               <div className="flex min-w-0 flex-col items-start gap-[6px]">
                 <h3 className={footerHeading}>Location</h3>
                 <address className="text-[14px] leading-[1.65] not-italic">
@@ -202,7 +202,7 @@ export function SiteFooter({ page }) {
                 </a>
               </div>
               <iframe
-                className="block h-[160px] w-full max-w-[320px] rounded-[4px] border border-[#ffffff26] bg-[#111]"
+                className="block h-[160px] w-full max-w-[320px] rounded-[4px] border border-[#ffffff26] bg-[#111] at-most-767:h-[180px] at-most-767:max-w-none at-most-767:rounded-none"
                 src={puneMapEmbed}
                 title="Map of Digikore Studios’ Pune office"
                 loading="lazy"
