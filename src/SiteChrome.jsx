@@ -15,10 +15,13 @@ const services = [
   { href: DUBBING, name: "Lip Sync Dubbing & Localization" },
   { href: PRODUCTION, name: "AI Content Production" },
 ];
+const puneDirections = "https://maps.app.goo.gl/WtK5j2jGdGB66NyNA";
+const puneMapEmbed = "https://www.google.com/maps/embed?origin=mfe&pb=!1m4!3m2!1m1!4s16946874509571598408!6i16";
+
 function Wordmark({ footer = false }) {
   return (
     <a className={footer
-      ? "mt-[-13px] block w-[min(158px,100%)] max-w-full shrink-0 [&:hover]:underline [&:hover]:underline-offset-[3px]"
+      ? "block w-[min(158px,100%)] max-w-full shrink-0 [&:hover]:underline [&:hover]:underline-offset-[3px]"
       : "block w-[150px] max-w-full shrink-0 at-most-1080:w-[clamp(120px,28vw,146px)]"} href={HOME} aria-label="Digikore Studios home">
       <img className="block h-auto w-full" src={logo} alt="Digikore Studios Ltd" width="987" height="379" />
     </a>
@@ -160,14 +163,14 @@ export function SiteFooter({ page }) {
             <DialogButton className={footerButton}>Book a consultation <Direction /></DialogButton>
           </div>
         </div>
-        <div className="grid grid-cols-[minmax(0,1.05fr)_minmax(0,.72fr)_minmax(0,1.2fr)_minmax(0,.72fr)_minmax(0,1.1fr)] gap-[24px] py-[45px] [&>div]:flex [&>div]:min-w-0 [&>div]:flex-col [&>div]:items-start [&>div]:gap-[6px] [&>div]:wrap-anywhere at-most-920:grid-cols-3 at-most-920:gap-y-[32px] at-most-740:grid-cols-2 at-most-740:gap-x-[18px] at-most-740:gap-y-[28px] at-most-740:[&>div:last-child]:col-span-full at-most-440:grid-cols-1">
+        <div className="grid grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)_minmax(0,.67fr)_minmax(0,2.15fr)] gap-[24px] py-[45px] [&>div]:flex [&>div]:min-w-0 [&>div]:flex-col [&>div]:items-start [&>div]:gap-[6px] [&>div]:wrap-anywhere at-most-920:grid-cols-2 at-most-920:gap-y-[32px] at-most-740:gap-x-[18px] at-most-740:gap-y-[28px] at-most-440:grid-cols-1">
           <div>
-            <Wordmark footer />
+            <div className="mt-[-13px] grid w-full max-w-[276px] grid-cols-[minmax(0,1.49fr)_minmax(0,1fr)] items-center gap-[12px]">
+              <Wordmark footer />
+              <img className="block h-auto w-full max-w-[106px] object-contain" src={tpnGoldStar} alt="TPN Trusted Partner Network – Gold Star" />
+            </div>
             <a className={footerLink} href="mailto:info@digikore.com">info@digikore.com</a>
             <a className={footerLink} href="https://digikorevfx.com/" target="_blank" rel="noopener noreferrer">digikorevfx.com</a>
-          </div>
-          <div className="self-center">
-            <img className="h-[54px] w-auto max-w-full object-contain" src={tpnGoldStar} alt="TPN Trusted Partner Network – Gold Star" />
           </div>
           <div>
             <h3 className={footerHeading}>Services</h3>
@@ -180,17 +183,32 @@ export function SiteFooter({ page }) {
           <div>
             <h3 className={footerHeading}>Studio</h3>
             <a className={footerLink} href={ABOUT}>About Digikore</a>
+            <a className={footerLink} href="https://www.linkedin.com/company/digikore-studios-limited/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             {/* <a href="https://digikoreai.com/blog/index.html">Blog</a> */}
           </div>
           <div>
-            <h3 className={footerHeading}>Location</h3>
-            <address className="text-[14px] leading-[1.65] not-italic">
-              Lalwani Triumph, Opposite Axis Bank,
-              <br />
-              Sakore Nagar, Viman Nagar,
-              <br />
-              Pune, India 411014
-            </address>
+            <div className="grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.18fr)] items-start gap-[16px] at-most-740:grid-cols-1 at-most-740:gap-[12px]">
+              <div className="flex min-w-0 flex-col items-start gap-[6px]">
+                <h3 className={footerHeading}>Location</h3>
+                <address className="text-[14px] leading-[1.65] not-italic">
+                  Lalwani Triumph, Opposite Axis Bank,
+                  <br />
+                  Sakore Nagar, Viman Nagar,
+                  <br />
+                  Pune, India 411014
+                </address>
+                <a className={`${footerLink} inline-flex items-center gap-[6px] [&_svg]:size-[14px] [&_svg]:text-(--orange)`} href={puneDirections} target="_blank" rel="noopener noreferrer">
+                  Get directions <Direction diagonal />
+                </a>
+              </div>
+              <iframe
+                className="block h-[160px] w-full max-w-[320px] rounded-[4px] border border-[#ffffff26] bg-[#111]"
+                src={puneMapEmbed}
+                title="Map of Digikore Studios’ Pune office"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-[24px] border-t border-[#ffffff26] pt-[24px] pb-[30px] text-[12px] leading-[1.6] [main+footer_&]:border-(color:--line) at-most-740:gap-x-[20px] at-most-740:gap-y-[12px]">
