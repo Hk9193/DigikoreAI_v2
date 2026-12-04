@@ -13,10 +13,10 @@ npm run dev
 
 Use the address printed by Vite. With the default port, these links open each page directly.
 
-- [Home](http://localhost:8443/)
-- [About Us](http://localhost:8443/#/about-us)
-- [AI Content Production](http://localhost:8443/#/ai-content-production)
-- [Lip Sync Dubbing & Localization](http://localhost:8443/#/lip-sync-dubbing-localization)
+- [Home](http://localhost:8000/)
+- [About Us](http://localhost:8000/#/about-us)
+- [AI Content Production](http://localhost:8000/#/ai-content-production)
+- [Lip Sync Dubbing & Localization](http://localhost:8000/#/lip-sync-dubbing-localization)
 
 The shared navigation links directly to Home, About Us and both services. Blog and the consultation form use the studio’s existing external destinations.
 

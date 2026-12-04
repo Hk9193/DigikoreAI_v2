@@ -48,16 +48,16 @@ export function SiteDialogs({ children }) {
   return (
     <OpenDialog.Provider value={open}>
       {children}
-      {kind && <dialog ref={dialog} className="site-dialog" aria-labelledby="site-dialog-title"
+      {kind && <dialog ref={dialog} className="fixed inset-0 m-auto h-[min(840px,90dvh)] w-[min(960px,94vw)] rounded-[12px] border border-[#444] bg-[#111] p-0 text-white backdrop:bg-[rgb(0_0_0_/_78%)] at-most-600:h-[calc(100dvh-16px)] at-most-600:w-[calc(100%-16px)]" aria-labelledby="site-dialog-title"
         onClose={handleClose}
         onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
-        <div className="site-dialog-panel">
-          <header>
-            <h2 id="site-dialog-title">{title}</h2>
-            {!catalogue && <a href={CONSULTATION} target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>}
-            <button type="button" autoFocus aria-label="Close dialog" onClick={() => dialog.current.close()}>×</button>
+        <div className="flex h-full flex-col">
+          <header className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-[12px] gap-y-[8px] px-[16px] py-[10px] at-most-600:grid-cols-[minmax(0,1fr)_auto] at-most-600:gap-x-[10px] at-most-600:gap-y-[3px] at-most-600:px-[12px] at-most-600:py-[8px]">
+            <h2 id="site-dialog-title" className="text-[clamp(15px,2vw,21px)] wrap-anywhere">{title}</h2>
+            {!catalogue && <a className="[justify-self:start] text-[14px] underline at-most-600:[grid-area:2/1]" href={CONSULTATION} target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>}
+            <button className="col-[-2/-1] min-h-[44px] min-w-[44px] text-[28px] at-most-600:row-[1/span_2]" type="button" autoFocus aria-label="Close dialog" onClick={() => dialog.current.close()}>×</button>
           </header>
-          <iframe src={catalogue ? cataloguePdf : CONSULTATION} title={title} />
+          <iframe className="block min-h-0 w-full flex-1 border-none bg-white" src={catalogue ? cataloguePdf : CONSULTATION} title={title} />
         </div>
       </dialog>}
     </OpenDialog.Provider>

@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       host: process.env.FIGMA_DEV_SERVER_HOST || "0.0.0.0",
-      port: parseInt(process.env.PORT || "8443"),
+      port: parseInt(process.env.PORT || "8000"),
       strictPort: true,
       // Tool files are separate from application source and must not trigger preview updates.
       watch: {
@@ -39,7 +39,7 @@ export default defineConfig(({ mode }) => {
     },
     preview: {
       host: process.env.FIGMA_DEV_SERVER_HOST || "0.0.0.0",
-      port: parseInt(process.env.PORT || "8443"),
+      port: parseInt(process.env.PORT || "8000"),
     },
   };
 });
@@ -168,36 +168,15 @@ function figmaSiteConfiguration(config) {
           );
         }
         if (config.accessibility?.addBypassLinks) {
-          tags.push(
-            {
-              tag: "style",
-              children: `
-  .figma-bypass-link {
-    position: fixed;
-    top: 8px;
-    left: 8px;
-    z-index: 2147483647;
-    transform: translateY(-150%);
-    border-radius: 6px;
-    background: #111827;
-    color: #fff;
-    padding: 8px 12px;
-    font: 600 14px/1.2 system-ui, sans-serif;
-    text-decoration: none;
-  }
-  .figma-bypass-link:focus {
-    transform: translateY(0);
-  }
-`,
-              injectTo: "head",
+          tags.push({
+            tag: "a",
+            attrs: {
+              class: "fixed top-[8px] left-[8px] z-[2147483647] rounded-[6px] bg-[#111827] px-[12px] py-[8px] text-white no-underline [font:600_14px/1.2_system-ui,sans-serif] [transform:translateY(-150%)] focus:[transform:translateY(0)]",
+              href: "#root",
             },
-            {
-              tag: "a",
-              attrs: { class: "figma-bypass-link", href: "#root" },
-              children: "Skip to content",
-              injectTo: "body-prepend",
-            },
-          );
+            children: "Skip to content",
+            injectTo: "body-prepend",
+          });
         }
         return {
           html: result,
